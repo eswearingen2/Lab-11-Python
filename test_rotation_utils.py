@@ -36,3 +36,19 @@ def test_non_numeric_input():
     # Verifies that a TypeError is raised for string input
     with pytest.raises(TypeError):
         adjust_rotation("abc")
+    
+def test_boundary_zero():
+    # Input: 0 -> Expected Output: 0
+    assert adjust_rotation(0) == 0
+
+def test_boundary_360():
+    # Input: 360 -> Expected Output: 0 (since 360 % 360 is 0)
+    assert adjust_rotation(360) == 0
+
+def test_floating_point_positive():
+    # Input: 100.5 -> Expected Output: 100.5
+    assert adjust_rotation(100.5) == 100.5
+
+def test_floating_point_negative():
+    # Input: -45.5 -> Expected Output: 314.5
+    assert adjust_rotation(-45.5) == 314.5
